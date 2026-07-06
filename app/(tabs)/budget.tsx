@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   Alert,
 } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import { useColorScheme } from 'react-native';
 import { getBudgets as fetchBudgets, addBudget as createBudget } from '../../storage';
 import { useExpenseStore } from '../../store/expenseStore';
@@ -27,10 +28,12 @@ export default function Budget() {
     setBudgets(data);
   };
 
-  useEffect(() => {
-    fetchExpenses();
-    loadBudgets();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      fetchExpenses();
+      fetchBudgets().then(setBudgets);
+    }, [])
+  );
 
   const handleAddBudget = async () => {
     if (!newCategory.trim() || !newLimit.trim()) {

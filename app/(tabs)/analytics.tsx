@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback } from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   ScrollView,
   RefreshControl,
 } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import { useColorScheme } from 'react-native';
 import { useExpenseStore } from '../../store/expenseStore';
 
@@ -14,9 +15,11 @@ export default function Analytics() {
   const isDark = colorScheme === 'dark';
   const { expenses, isLoading, fetchExpenses } = useExpenseStore();
 
-  useEffect(() => {
-    fetchExpenses();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      fetchExpenses();
+    }, [])
+  );
 
   const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
   const avgDaily = expenses.length > 0 ? totalExpenses / expenses.length : 0;
