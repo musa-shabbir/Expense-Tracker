@@ -6,7 +6,6 @@ import {
   ScrollView,
   TextInput,
   TouchableOpacity,
-  Alert,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
@@ -14,6 +13,7 @@ import { useRouter } from 'expo-router';
 import { useColorScheme } from 'react-native';
 import { useExpenseStore } from '../store/expenseStore';
 import { getCategories, getAccounts } from '../storage';
+import Toast from 'react-native-toast-message';
 import type { Category, Account } from '../types';
 
 export default function AddExpense() {
@@ -72,9 +72,8 @@ export default function AddExpense() {
       payment_method: paymentMethod,
       notes,
     });
-    Alert.alert('Success', 'Expense added successfully', [
-      { text: 'OK', onPress: () => router.back() },
-    ]);
+    Toast.show({ type: 'success', text1: 'Expense added successfully' });
+    router.back();
   };
 
   const inputStyle = (field: string) => [

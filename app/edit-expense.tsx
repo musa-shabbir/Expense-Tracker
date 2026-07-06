@@ -14,6 +14,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useColorScheme } from 'react-native';
 import { useExpenseStore } from '../store/expenseStore';
 import { getCategories, getAccounts } from '../storage';
+import Toast from 'react-native-toast-message';
 import type { Category, Account } from '../types';
 
 export default function EditExpense() {
@@ -85,9 +86,8 @@ export default function EditExpense() {
       payment_method: paymentMethod,
       notes,
     });
-    Alert.alert('Success', 'Expense updated successfully', [
-      { text: 'OK', onPress: () => router.back() },
-    ]);
+    Toast.show({ type: 'success', text1: 'Expense updated successfully' });
+    router.back();
   };
 
   const handleDelete = () => {
@@ -99,6 +99,7 @@ export default function EditExpense() {
         style: 'destructive',
         onPress: async () => {
           await deleteExpense(parseInt(id));
+          Toast.show({ type: 'success', text1: 'Expense deleted successfully' });
           router.back();
         },
       },
